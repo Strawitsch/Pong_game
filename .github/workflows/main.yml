@@ -12,6 +12,9 @@ jobs:
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
+    
+    - name: Install GLAD dependencies
+      run: pip install jinja2
 
     - name: Configure CMake
       run: cmake -B build -DCMAKE_BUILD_TYPE=Release
