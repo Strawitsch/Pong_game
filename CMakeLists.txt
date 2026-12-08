@@ -31,6 +31,8 @@ target_include_directories(pong PRIVATE third_party/glad/include)
 target_link_libraries(pong PRIVATE glfw glm::glm)
 
 add_custom_command(TARGET pong POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-        ${CMAKE_SOURCE_DIR}/src ${CMAKE_BINARY_DIR}
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        ${CMAKE_SOURCE_DIR}/src/shader.vert
+        ${CMAKE_SOURCE_DIR}/src/shader.frag
+        $<TARGET_FILE_DIR:pong>
 )

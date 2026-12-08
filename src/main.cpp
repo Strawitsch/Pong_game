@@ -37,6 +37,7 @@ static GLuint createProgram(const char* vsPath, const char* fsPath) {
     std::stringstream vs, fs;
     vs << vf.rdbuf(); fs << ff.rdbuf();
     std::string vsrc = vs.str(), fsrc = fs.str();
+    std::cout << "VS size: " << vsrc.size() << ", FS size: " << fsrc.size() << "\n";
     GLuint v = compileShader(GL_VERTEX_SHADER, vsrc.c_str());
     GLuint f = compileShader(GL_FRAGMENT_SHADER, fsrc.c_str());
     GLuint p = glCreateProgram();
@@ -66,6 +67,14 @@ int main() {
 
     GLuint program = createProgram("shader.vert", "shader.frag");
 
+    std::cout << "GL_VERSION: " << glGetString(GL_VERSION) << "\n";
+    std::cout << "GL_RENDERER: " << glGetString(GL_RENDERER) << "\n";
+
+    if (program == 0) {
+        std::cerr << "Program is 0!\n";
+        return -1;
+    }
+
     GLuint vao, vbo;
     glGenVertexArrays(1, &vao);
     glGenBuffers(1, &vbo);
@@ -76,6 +85,13 @@ int main() {
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(1, 4, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)(2*sizeof(float)));
     glEnableVertexAttribArray(1);
+
+    glfwShowWindow(win);
+    glfwFocusWindow(win);
+
+    int fbw, fbh;
+    glfwGetFramebufferSize(win, &fbw, &fbh);
+    std::cout << "Framebuffer: " << fbw << "x" << fbh << "\n";
 
     glm::mat4 proj = glm::ortho(0.f, 800.f, 0.f, 600.f);
 
@@ -143,6 +159,8 @@ int main() {
     GLint uProj  = glGetUniformLocation(program, "uProjection");
     GLint uOff   = glGetUniformLocation(program, "uOffset");
     GLint uScale = glGetUniformLocation(program, "uScale");
+
+    std::cout << "uProj=" << uProj << " uOff=" << uOff << " uScale=" << uScale << "\n";
 
     auto drawRect = [&](float x, float y, float w, float h) {
         float cx = x + w/2, cy = y + h/2;
