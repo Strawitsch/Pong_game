@@ -22,7 +22,10 @@ jobs:
       run: pip install jinja2
 
     - name: Configure CMake
-      run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DPython3_EXECUTABLE="${{ steps.setup-python.outputs.python-path }}"
+      run: |
+        $pyPath = python -c "import sys; print(sys.executable)"
+        cmake -B build -DCMAKE_BUILD_TYPE=Release -DPYTHON_EXECUTABLE="$pyPath" -DPython3_EXECUTABLE="$pyPath"
+      shell: pwsh
 
     - name: Build
       run: cmake --build build --config Release
