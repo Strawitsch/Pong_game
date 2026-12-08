@@ -12,12 +12,17 @@ jobs:
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
     
     - name: Install GLAD dependencies
       run: pip install jinja2
 
     - name: Configure CMake
-      run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DPython3_EXECUTABLE="${{ steps.setup-python.outputs.python-path }}"
 
     - name: Build
       run: cmake --build build --config Release
