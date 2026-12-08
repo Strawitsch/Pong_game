@@ -1,0 +1,34 @@
+name: Build Pong EXE
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Configure CMake
+      run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+    - name: Build
+      run: cmake --build build --config Release
+
+    - name: Prepare Artifact
+      run: |
+        mkdir artifact
+        copy build\Release\pong.exe artifact\
+        copy src\shader.vert artifact\
+        copy src\shader.frag artifact\
+      shell: cmd
+
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: Pong-Windows-EXE
+        path: artifact/
