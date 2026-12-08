@@ -16,12 +16,8 @@ FetchContent_Declare(glfw
 )
 FetchContent_MakeAvailable(glfw)
 
-add_executable(pong
-    src/main.cpp
-    third_party/glad/glad.c
-)
-
-target_include_directories(pong PRIVATE third_party/glad)
+add_executable(pong src/main.cpp third_party/glad/src/glad.c)
+target_include_directories(pong PRIVATE third_party/glad/include)
 
 target_link_libraries(pong PRIVATE glfw)
 
