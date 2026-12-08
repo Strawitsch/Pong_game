@@ -19,10 +19,16 @@ FetchContent_MakeAvailable(glfw)
 
 FetchContent_Declare(glad
     GIT_REPOSITORY https://github.com/Dav1dde/glad.git
-    GIT_TAG v0.1.36
+    GIT_TAG v2.0.6
     SOURCE_SUBDIR cmake
 )
 FetchContent_MakeAvailable(glad)
+
+glad_add_library(glad_gl_core_33 STATIC
+    LANGUAGE c
+    API gl:core=3.3
+    EXTENSIONS NONE
+)
 
 add_executable(pong src/main.cpp)
 
@@ -31,4 +37,4 @@ add_custom_command(TARGET pong POST_BUILD
         ${CMAKE_SOURCE_DIR}/src ${CMAKE_BINARY_DIR}
 )
 
-target_link_libraries(pong PRIVATE glfw glad)
+target_link_libraries(pong PRIVATE glfw glad_gl_core_33)
