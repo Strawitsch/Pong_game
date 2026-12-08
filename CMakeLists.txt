@@ -16,10 +16,19 @@ FetchContent_Declare(glfw
 )
 FetchContent_MakeAvailable(glfw)
 
-add_executable(pong src/main.cpp third_party/glad/src/glad.c)
-target_include_directories(pong PRIVATE third_party/glad/include)
+FetchContent_Declare(glm
+    GIT_REPOSITORY https://github.com/g-truc/glm.git
+    GIT_TAG 1.0.1
+)
+FetchContent_MakeAvailable(glm)
 
-target_link_libraries(pong PRIVATE glfw)
+add_executable(pong
+    src/main.cpp
+    third_party/glad/src/glad.c
+)
+
+target_include_directories(pong PRIVATE third_party/glad/include)
+target_link_libraries(pong PRIVATE glfw glm::glm)
 
 add_custom_command(TARGET pong POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
